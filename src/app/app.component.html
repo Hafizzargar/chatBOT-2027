@@ -1,1 +1,259 @@
-<app-chat/>
+<div class="medx-root">
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="medx-nav">
+    <div class="container-xl d-flex align-items-center justify-content-between">
+      <div class="d-flex align-items-center gap-2">
+        <div class="nav-diamond"></div>
+        <span class="nav-brand">MedX<span class="text-gradient"> Institute</span></span>
+      </div>
+      <div class="nav-links d-none d-md-flex gap-4">
+        <a href="#home">Home</a>
+        <a href="#features">About</a>
+        <a href="#courses">Courses</a>
+        <a href="#subjects">Subjects</a>
+      </div>
+      <a href="#courses" class="btn-pill-sm">Enroll Now</a>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section id="home" class="hero-section">
+    <div class="container-xl hero-container">
+
+      <!-- Left: Text -->
+      <div class="hero-text">
+        <div class="hero-badge">
+          <span class="pulse-dot"></span>
+          <i class="bi bi-hospital-fill me-1"></i> India's Premier NEET Coaching
+        </div>
+        <h1>Crack NEET with<br><span class="text-gradient">MedX Institute</span></h1>
+        <p class="hero-desc">Expert faculty, proven methodology, and a success-first approach — everything you need to secure your seat in top medical colleges across India.</p>
+        <div class="d-flex gap-3 flex-wrap">
+          <a href="#courses" class="btn-primary-pill">View Fee Structure</a>
+          <a href="#courses" class="btn-outline-pill">Explore Batches</a>
+        </div>
+      </div>
+
+      <!-- Right: 3D Globe -->
+      <div class="hero-globe">
+        <div class="globe-glow"></div>
+        <div class="canvas-container" #canvasContainer></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== TRUST STRIP ===== -->
+  <div class="trust-strip">
+    <div class="container-xl">
+      <div class="row g-0 text-center">
+        <div class="col-4">
+          <div class="trust-num">10,000+</div>
+          <div class="trust-label">Students Selected</div>
+        </div>
+        <div class="col-4">
+          <div class="trust-num">50+</div>
+          <div class="trust-label">Top AIRs in 2025</div>
+        </div>
+        <div class="col-4">
+          <div class="trust-num">100%</div>
+          <div class="trust-label">Result Focused</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== FEATURES ===== -->
+  <section id="features" class="section-pad">
+    <div class="container-xl">
+      <div class="section-label">WHY CHOOSE US</div>
+      <h2 class="section-title">Engineered for NEET Excellence</h2>
+      <p class="section-sub">MedX combines cutting-edge pedagogy with deep exam intelligence covering Physics, Chemistry, and Biology.</p>
+
+      <div class="row g-3 mt-4">
+        <div class="col-sm-6 col-lg-3">
+          <div class="feat-card h-100">
+            <div class="feat-icon icon-blue"><i class="bi bi-mortarboard-fill"></i></div>
+            <h5>Expert Faculty</h5>
+            <p>IIT & AIIMS alumni with 10+ years of NEET coaching experience</p>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <div class="feat-card h-100">
+            <div class="feat-icon icon-cyan"><i class="bi bi-graph-up-arrow"></i></div>
+            <h5>AI-Powered Analytics</h5>
+            <p>Personalised performance tracking and weakness identification</p>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <div class="feat-card h-100">
+            <div class="feat-icon icon-orange"><i class="bi bi-journal-check"></i></div>
+            <h5>Daily Practice Tests</h5>
+            <p>3000+ NEET-pattern questions with detailed solution videos</p>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <div class="feat-card h-100">
+            <div class="feat-icon icon-gold"><i class="bi bi-trophy-fill"></i></div>
+            <h5>Proven Results</h5>
+            <p>Consistent top-100 AIR selections since 2009</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRICING ===== -->
+  <section id="courses" class="section-pad pricing-section">
+    <div class="container-xl">
+      <div class="section-label">FEE STRUCTURE 2024–25</div>
+      <h2 class="section-title">Transparent, Affordable Pricing</h2>
+      <p class="section-sub">One flat fee covers everything — lectures, materials, tests, and mentorship. No hidden charges, ever.</p>
+
+      <div class="row g-3 mt-4 justify-content-center">
+
+        <div class="col-sm-6 col-xl-3">
+          <div class="price-card h-100 popular-card">
+            <span class="badge-popular">MOST POPULAR</span>
+            <div class="price-icon"><i class="bi bi-virus2"></i></div>
+            <h5>11th Batch + NEET Prep</h5>
+            <p class="price-desc">Class 11 students building a rock-solid NEET foundation from Day 1.</p>
+            <div class="price-amt">₹20,000<span>/yr</span></div>
+            <ul class="price-perks">
+              <li><i class="bi bi-check2-circle text-info"></i> Physics, Chemistry & Biology</li>
+              <li><i class="bi bi-check2-circle text-info"></i> Weekly mock tests</li>
+              <li><i class="bi bi-check2-circle text-info"></i> Study materials included</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-xl-3">
+          <div class="price-card h-100">
+            <div class="price-icon"><i class="bi bi-heart-pulse"></i></div>
+            <h5>12th Batch + NEET Prep</h5>
+            <p class="price-desc">Class 12 students balancing board exams and NEET simultaneously.</p>
+            <div class="price-amt">₹20,000<span>/yr</span></div>
+            <ul class="price-perks">
+              <li><i class="bi bi-check2-circle text-info"></i> Board + NEET dual track</li>
+              <li><i class="bi bi-check2-circle text-info"></i> Revision crash courses</li>
+              <li><i class="bi bi-check2-circle text-info"></i> Doubt clearing sessions</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-xl-3">
+          <div class="price-card h-100">
+            <div class="price-icon"><i class="bi bi-bullseye"></i></div>
+            <h5>Dropper Batch</h5>
+            <p class="price-desc">Intensive preparation for dropper students targeting top medical colleges.</p>
+            <div class="price-amt">₹20,000<span>/yr</span></div>
+            <ul class="price-perks">
+              <li><i class="bi bi-check2-circle text-info"></i> Focused high-yield revision</li>
+              <li><i class="bi bi-check2-circle text-info"></i> Full syllabus coverage</li>
+              <li><i class="bi bi-check2-circle text-info"></i> Exam strategy sessions</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-xl-3">
+          <div class="price-card h-100">
+            <div class="price-icon"><i class="bi bi-file-earmark-text"></i></div>
+            <h5>Test Series</h5>
+            <p class="price-desc">Rigorous mock tests to pinpoint your strengths and weaknesses.</p>
+            <div class="price-amt">₹1,500<span>/yr</span></div>
+            <ul class="price-perks">
+              <li><i class="bi bi-check2-circle text-info"></i> All India Ranking</li>
+              <li><i class="bi bi-check2-circle text-info"></i> Detailed analysis report</li>
+              <li><i class="bi bi-check2-circle text-info"></i> 50+ mock tests</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SUBJECTS ===== -->
+  <section id="subjects" class="section-pad">
+    <div class="container-xl">
+      <div class="section-label">CURRICULUM</div>
+      <h2 class="section-title">Subjects We Cover</h2>
+
+      <div class="row g-3 mt-4">
+        <div class="col-6 col-md-4">
+          <div class="subj-card h-100">
+            <i class="bi bi-lightning-charge-fill subj-icon color-cyan"></i>
+            <h6>Physics</h6>
+            <p>Mechanics · Optics · Modern Physics · Thermodynamics</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-4">
+          <div class="subj-card h-100">
+            <i class="bi bi-capsule subj-icon color-yellow"></i>
+            <h6>Chemistry</h6>
+            <p>Organic · Inorganic · Physical · Biochemistry</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-4">
+          <div class="subj-card h-100">
+            <i class="bi bi-tree-fill subj-icon color-green"></i>
+            <h6>Botany</h6>
+            <p>Cell Biology · Genetics · Plant Physiology · Ecology</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-4">
+          <div class="subj-card h-100">
+            <i class="bi bi-heart-fill subj-icon color-red"></i>
+            <h6>Zoology</h6>
+            <p>Human Physiology · Evolution · Reproduction · Immunity</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-4">
+          <div class="subj-card h-100">
+            <i class="bi bi-book-fill subj-icon color-blue"></i>
+            <h6>NCERT Mastery</h6>
+            <p>Line-by-line analysis mapped to NEET questions</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-4">
+          <div class="subj-card h-100">
+            <i class="bi bi-rulers subj-icon color-purple"></i>
+            <h6>PYQ Analysis</h6>
+            <p>15 years of past year question pattern decoding</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section class="cta-section">
+    <div class="container-xl text-center">
+      <h2>Your Medical Dream Starts <span class="text-gradient">Here</span></h2>
+      <p>Limited seats available for 2024–25 batches. Register today and secure your future.</p>
+      <div class="d-flex gap-3 justify-content-center flex-wrap mt-4">
+        <a href="#courses" class="btn-primary-pill">View All Batches</a>
+        <a href="#" class="btn-outline-pill"><i class="bi bi-telephone-fill me-1"></i> Talk to Counsellor</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="medx-footer">
+    <div class="container-xl text-center">
+      <div class="footer-brand text-gradient">MedX Institute</div>
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#features">About</a>
+        <a href="#courses">Fees</a>
+        <a href="#subjects">Subjects</a>
+      </div>
+      <div class="footer-copy">© 2024 MedX Institute. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <!-- Floating Chatbox -->
+  <app-chat></app-chat>
+
+</div>

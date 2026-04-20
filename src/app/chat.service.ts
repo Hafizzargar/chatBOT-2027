@@ -6,6 +6,7 @@ import { environment } from './environment'; // ✅ keep only one
 
 export interface Part {
   text: string;
+  image?: string | null;
 }
 
 export interface Content {
@@ -15,6 +16,9 @@ export interface Content {
 
 interface GenerateContentRequest {
   contents: Content[];
+  systemInstruction?: {
+    parts: { text: string }[];
+  };
 }
 
 interface Candidate {
@@ -58,6 +62,9 @@ export class ChatService {
 
     const requestBody: GenerateContentRequest = {
       contents: this.chatHistory,
+      systemInstruction: {
+        parts: [{ text: "You are the official customer support chatbot for MedX Institute, a premier NEET coaching center. Answer questions ONLY regarding MedX Institute. Do not answer general knowledge questions outside of this context. Here are the details you should know: MedX Institute provides coaching for medical entrance exams (NEET). Fee structure: 11th Foundation + NEET (₹20,000), 12th Target + NEET (₹20,000), Dropper Batch (₹20,000), and Test Series (₹1,500). Be polite, encouraging, and helpful to students and parents." }]
+      }
     };
 
     return this.http

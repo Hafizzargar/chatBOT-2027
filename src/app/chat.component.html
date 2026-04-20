@@ -1,92 +1,87 @@
-<section class="chat-wrapper">
-  <div class="container py-4">
-    <div class="row justify-content-center">
-      <div class="col-md-10 col-lg-8 col-xl-6">
-        <div class="chat-card">
+<div class="chat-widget-container">
+  <!-- Chat Toggle Button -->
+  <button class="chat-toggle-btn pulse" (click)="toggleChat()" *ngIf="!isOpen">
+    💬 Chat with us
+  </button>
 
-          <!-- Header -->
-          <div class="chat-header">
-            <div class="d-flex align-items-center gap-3">
-              <div class="ai-logo">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                  <path d="M12 2L8 8H2l4.5 4-1.5 6L12 15l7 3-1.5-6L22 8h-6L12 2z" fill="#185FA5"/>
-                </svg>
-              </div>
-              <div>
-                <div class="chat-title">Gemini Chat</div>
-                <div class="chat-status">
-                  <span class="status-dot"></span>
-                  gemini-2.5-flash · online
-                </div>
-              </div>
-            </div>
-            <button class="clear-btn"
-              (click)="clearHistory()"
-              [disabled]="isLoading || chatHistory.length === 0">
-              Clear chat
-            </button>
+  <!-- Chat Card -->
+  <div class="chat-card" *ngIf="isOpen">
+    <!-- Header -->
+    <div class="chat-header">
+      <div class="d-flex align-items-center gap-2">
+        <div class="ai-logo">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L8 8H2l4.5 4-1.5 6L12 15l7 3-1.5-6L22 8h-6L12 2z" fill="#06b6d4"/>
+          </svg>
+        </div>
+        <div>
+          <div class="chat-title">MedX Assistant</div>
+          <div class="chat-status">
+            <span class="status-dot"></span> online
           </div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="clear-btn" (click)="clearHistory()" [disabled]="isLoading || chatHistory.length === 0">Clear</button>
+        <button class="close-btn" (click)="toggleChat()">✖</button>
+      </div>
+    </div>
 
-          <!-- Messages -->
-          <div class="chat-body" #chatBody>
-            <ng-container *ngFor="let message of chatHistory">
-              <div *ngIf="message.role === 'model'" class="msg-row">
-                <div class="msg-av ai-av">G</div>
-                <div class="msg-meta">
-                  <div class="bubble ai-bubble">{{ message.parts[0].text }}</div>
-                  <div class="msg-time">{{ getTime() }}</div>
-                </div>
-              </div>
-              <div *ngIf="message.role === 'user'" class="msg-row user">
-                <div class="msg-av user-av">H</div>
-                <div class="msg-meta end">
-                  <div class="bubble user-bubble">{{ message.parts[0].text }}</div>
-                  <div class="msg-time">{{ getTime() }}</div>
-                </div>
-              </div>
-            </ng-container>
-
-            <!-- Typing -->
-            <div *ngIf="isLoading" class="msg-row">
-              <div class="msg-av ai-av">G</div>
-              <div class="bubble ai-bubble typing">
-                <span></span><span></span><span></span>
-              </div>
-            </div>
+    <!-- Messages -->
+    <div class="chat-body" #chatBody>
+      <ng-container *ngFor="let message of chatHistory">
+        <div *ngIf="message.role === 'model'" class="msg-row">
+          <div class="msg-av ai-av" style="background:#1e293b; color:#06b6d4;">M</div>
+          <div class="msg-meta">
+            <div class="bubble ai-bubble">{{ message.parts[0].text }}</div>
+            <div class="msg-time">{{ getTime() }}</div>
           </div>
-
-          <!-- Suggestions -->
-          <div class="chips" *ngIf="chatHistory.length === 0">
-            <button class="chip" (click)="sendSuggestion('Explain Angular services')">Explain Angular services</button>
-            <button class="chip" (click)="sendSuggestion('Write a TypeScript interface')">TypeScript interface</button>
-            <button class="chip" (click)="sendSuggestion('Fix my code')">Fix my code</button>
+        </div>
+        <div *ngIf="message.role === 'user'" class="msg-row user">
+          <div class="msg-av user-av" style="background:#06b6d4; color:white;">U</div>
+          <div class="msg-meta end">
+            <div class="bubble user-bubble">{{ message.parts[0].text }}</div>
+            <div class="msg-time">{{ getTime() }}</div>
           </div>
+        </div>
+      </ng-container>
 
-          <!-- Input -->
-          <div class="chat-footer">
-            <div class="input-row" [class.focused]="isFocused">
-              <input
-                [(ngModel)]="userMessage"
-                (keyup.enter)="sendMessage()"
-                (focus)="isFocused=true"
-                (blur)="isFocused=false"
-                [disabled]="isLoading"
-                placeholder="Message Gemini..."
-                class="msg-input"
-              />
-              <button class="send-btn"
-                (click)="sendMessage()"
-                [disabled]="isLoading || userMessage.trim() === ''">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5">
-                  <line x1="22" y1="2" x2="11" y2="13"/>
-                  <polygon points="22 2 15 22 11 13 2 9 22 2" fill="white" stroke="none"/>
-                </svg>
-              </button>
-            </div>
-          </div>
-
+      <div *ngIf="isLoading" class="msg-row">
+        <div class="msg-av ai-av" style="background:#1e293b; color:#06b6d4;">M</div>
+        <div class="bubble ai-bubble typing">
+          <span></span><span></span><span></span>
         </div>
       </div>
     </div>
+
+    <!-- Suggestions (Specific to MedX) -->
+    <div class="chips" *ngIf="chatHistory.length === 0">
+      <button class="chip" (click)="sendSuggestion('What is the fee for 11th batch?')">11th batch fee?</button>
+      <button class="chip" (click)="sendSuggestion('Do you have dropper batches?')">Dropper batches?</button>
+      <button class="chip" (click)="sendSuggestion('Tell me about the test series')">Test series Info</button>
+    </div>
+
+    <!-- Input -->
+    <div class="chat-footer">
+      <div class="input-row" [class.focused]="isFocused">
+        <input
+          [(ngModel)]="userMessage"
+          (keyup.enter)="sendMessage()"
+          (focus)="isFocused=true"
+          (blur)="isFocused=false"
+          [disabled]="isLoading"
+          placeholder="Ask about MedX Coaching..."
+          class="msg-input"
+        />
+        <button class="send-btn"
+          (click)="sendMessage()"
+          [disabled]="isLoading || userMessage.trim() === ''">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5">
+            <line x1="22" y1="2" x2="11" y2="13"/>
+            <polygon points="22 2 15 22 11 13 2 9 22 2" fill="white" stroke="none"/>
+          </svg>
+        </button>
+      </div>
+    </div>
   </div>
-</section>
+</div>
